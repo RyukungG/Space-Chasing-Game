@@ -45,8 +45,11 @@ class Score:
         sort all score in scoreboard.json from highest to lowest
         :return: list of sorted score
         """
-        with open(f"{self.filename}.json", "r") as data_file:
-            data = json.load(data_file)
+        try:
+            with open(f"{self.filename}.json", "r") as data_file:
+                data = json.load(data_file)
+        except FileNotFoundError:
+            return []
         scoreboard = sorted(data.items(), key=lambda x: x[1], reverse=True)
         # lambda use for create short func in this code use for get values
         return scoreboard
