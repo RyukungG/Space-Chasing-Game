@@ -1,5 +1,6 @@
 import pytest
 from character import Character, Player, Enemy, Item
+from scoreboard import Score
 
 # absolute import of classes to test (module is a namespace package)
 import character as ch
@@ -189,3 +190,9 @@ def test_item_collect_activates_and_clears_list():
     assert items == []
     # after collect, turtle was moved away (goto 1000,1000 sets pos)
     assert item.turtle.pos() == (1000, 1000)
+
+
+def test_sort_score_returns_empty_list_when_score_file_is_missing(tmp_path):
+    score = Score(str(tmp_path / "scoredata"))
+
+    assert score.sort_score() == []
